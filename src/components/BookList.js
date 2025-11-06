@@ -52,95 +52,136 @@ const BookList = () => {
     };
 
     return (
-        <div className="p-6 bg-gray-50 min-h-screen">
-            <h2 className="text-3xl font-bold text-center text-indigo-700 mb-6">
-                📚 Book List
-            </h2>
+  <div
+    style={{
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "flex-start",
+      gap: "20px",
+      flexWrap: "wrap", // ✅ Responsive
+      padding: "20px",
+    }}
+  >
+    {/* Add Book Form */}
+    <div style={{ flex: "0 0 350px" }}>
+      <AddBook onBookAdded={fetchBooks} />
+    </div>
 
-            {/* Add Book Form */}
-            <div className="mb-8">
-                <AddBook onBookAdded={fetchBooks} />
-            </div>
+    {/* Book List */}
+    <div style={{ flex: "1 1 500px", minWidth: "350px" }}>
+    <h2 className="text-3xl font-bold text-center text-indigo-700 mb-3">
+        📚 Book List
+      </h2>
 
-            {/* Book List */}
-            {books.length === 0 ? (
-                <p className="text-gray-500 text-center">No books found.</p>
-            ) : (
-                <ul className="space-y-4">
-                    {books.map((book) => (
-                        <li
-                            key={book.id}
-                            className="bg-white shadow-md rounded-lg p-4 flex justify-between items-center hover:shadow-lg transition"
-                        >
-                            <div>
-                                <h3 className="text-lg font-semibold text-gray-800">{book.title}</h3>
-                                <p className="text-gray-600">
-                                    {book.author} — ₹{book.price}
-                                </p>
-                            </div>
+      {books.length === 0 ? (
+        <p className="text-gray-500 text-center">No books found.</p>
+      ) : (
+        <ul className="space-y-4">
+          {books.map((book) => (
+            <li
+              key={book.id}
+              className="bg-white shadow-md rounded-lg p-4 flex justify-between items-center hover:shadow-lg transition"
+            >
+              <div>
+                <h3 className="text-lg font-semibold text-gray-800">
+                  {book.title}
+                </h3>
+                <p className="text-gray-600">
+                  {book.author} — ₹{book.price}
+                </p>
+              </div>
 
-                            <div className="flex space-x-3">
-                                <button
-                                    onClick={() => handleEdit(book)}
-                                    className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-1 rounded-md transition"
-                                >
-                                    Edit
-                                </button>
-                                <button
-                                    onClick={() => handleDelete(book.id)}
-                                    className="bg-red-500 hover:bg-red-600 text-white px-4 py-1 rounded-md transition"
-                                >
-                                    Delete
-                                </button>
-                            </div>
-                        </li>
-                    ))}
-                </ul>
-            )}
+              <div className="flex space-x-3">
+                <button
+                  onClick={() => handleEdit(book)}
+                  className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-1 rounded-md transition"
+                >
+                  Edit
+                </button>
+                <button
+                  onClick={() => handleDelete(book.id)}
+                  className="bg-red-500 hover:bg-red-600 text-white px-4 py-1 rounded-md transition"
+                >
+                  Delete
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
 
-            {/* Edit Form */}
-            {editingBook && (
-                <div className="mt-8 border-t pt-6">
-                    <h3 className="text-2xl font-semibold text-indigo-600 mb-4">Edit Book</h3>
-                    <div className="flex flex-wrap gap-3 items-center">
-                        <input
-                            type="text"
-                            value={updatedBook.title}
-                            onChange={(e) => setUpdatedBook({ ...updatedBook, title: e.target.value })}
-                            placeholder="Title"
-                            className="border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-400 outline-none"
-                        />
-                        <input
-                            type="text"
-                            value={updatedBook.author}
-                            onChange={(e) => setUpdatedBook({ ...updatedBook, author: e.target.value })}
-                            placeholder="Author"
-                            className="border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-400 outline-none"
-                        />
-                        <input
-                            type="number"
-                            value={updatedBook.price}
-                            onChange={(e) => setUpdatedBook({ ...updatedBook, price: e.target.value })}
-                            placeholder="Price"
-                            className="border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-400 outline-none"
-                        />
-                        <button
-                            onClick={handleUpdate}
-                            className="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-md"
-                        >
-                            Save
-                        </button>
-                        <button
-                            onClick={() => setEditingBook(null)}
-                            className="bg-gray-400 hover:bg-gray-500 text-white px-4 py-2 rounded-md"
-                        >
-                            Cancel
-                        </button>
-                    </div>
-                </div>
-            )}
-        </div>
-    );
+      {/* Edit Section stays same */}
+      {editingBook && (
+  <div
+    style={{
+      backgroundColor: "#ffffff",
+      padding: "16px",
+      borderRadius: "10px",
+      marginTop: "20px",
+      boxShadow: "0 4px 10px rgba(0,0,0,0.1)",
+    }}
+  >
+    <h3
+      style={{
+        color: "#2E86C1",
+        fontWeight: "bold",
+        marginBottom: "12px",
+        textAlign: "center",
+      }}
+    >
+      ✏️ Edit Book
+    </h3>
+
+    <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+      <input
+        type="text"
+        value={updatedBook.title}
+        onChange={(e) =>
+          setUpdatedBook({ ...updatedBook, title: e.target.value })
+        }
+        className="border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-400 outline-none"
+        placeholder="Title"
+      />
+      <input
+        type="text"
+        value={updatedBook.author}
+        onChange={(e) =>
+          setUpdatedBook({ ...updatedBook, author: e.target.value })
+        }
+        className="border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-400 outline-none"
+        placeholder="Author"
+      />
+      <input
+        type="number"
+        value={updatedBook.price}
+        onChange={(e) =>
+          setUpdatedBook({ ...updatedBook, price: e.target.value })
+        }
+        className="border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-400 outline-none"
+        placeholder="Price"
+      />
+
+      <button
+        onClick={handleUpdate}
+        className="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-md transition"
+      >
+        ✔ Save
+      </button>
+
+      <button
+        onClick={() => setEditingBook(null)}
+        className="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-md transition"
+      >
+        ✖ Cancel
+      </button>
+    </div>
+  </div>
+)}
+
+    </div>
+  </div>
+);
+
 };
 
 export default BookList;
